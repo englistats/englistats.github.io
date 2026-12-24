@@ -1,0 +1,23 @@
+
+Call:
+lm(formula = fuel_economy_highway ~ engine_displacement + gross_horsepower + 
+    rear_axle_ratio + vehicle_weight, data = vehicles)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3.5077 -1.9052 -0.5057  0.9821  5.6883 
+
+Coefficients:
+                     Estimate Std. Error t value Pr(>|t|)    
+(Intercept)         29.148738   6.293588   4.631  8.2e-05 ***
+engine_displacement  0.003815   0.010805   0.353  0.72675    
+gross_horsepower    -0.034784   0.011597  -2.999  0.00576 ** 
+rear_axle_ratio      1.768049   1.319779   1.340  0.19153    
+vehicle_weight      -3.479668   1.078371  -3.227  0.00327 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.602 on 27 degrees of freedom
+Multiple R-squared:  0.8376,	Adjusted R-squared:  0.8136 
+F-statistic: 34.82 on 4 and 27 DF,  p-value: 2.704e-10
+

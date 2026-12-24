@@ -1,0 +1,19 @@
+
+Call:
+lm(formula = log(mpg) ~ wt, data = mtcars)
+
+Residuals:
+      Min        1Q    Median        3Q       Max 
+-0.210346 -0.085932 -0.006136  0.061335  0.308623 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  3.83191    0.08396   45.64  < 2e-16 ***
+wt          -0.27178    0.02500  -10.87 6.31e-12 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.1362 on 30 degrees of freedom
+Multiple R-squared:  0.7976,	Adjusted R-squared:  0.7908 
+F-statistic: 118.2 on 1 and 30 DF,  p-value: 6.31e-12
+

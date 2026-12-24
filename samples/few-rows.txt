@@ -1,0 +1,17 @@
+
+Call:
+lm(formula = dist ~ speed, data = cars[1:5, ])
+
+Residuals:
+      1       2       3       4       5 
+-3.9429  4.0571 -9.2286  8.7714  0.3429 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)
+(Intercept)   -3.771     13.395  -0.282    0.797
+speed          2.429      2.150   1.129    0.341
+
+Residual standard error: 8.046 on 3 degrees of freedom
+Multiple R-squared:  0.2983,	Adjusted R-squared:  0.06441 
+F-statistic: 1.275 on 1 and 3 DF,  p-value: 0.3409
+
