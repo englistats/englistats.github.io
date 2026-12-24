@@ -32,3 +32,8 @@ test("joins a long formula that R split over two lines", () => {
 test("keeps a comma inside brackets", () => {
   expect(parseFormula(sample("polynomial"))).toBe("mpg ~ poly(wt, 2)");
 });
+
+test("reads a formula when no data argument was given", () => {
+  const output = "Call:\nlm(formula = mpg ~ wt)\n\nResiduals:\n";
+  expect(parseFormula(output)).toBe("mpg ~ wt");
+});

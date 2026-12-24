@@ -13,6 +13,7 @@ export function parseFormula(output: string): string | null {
   for (let i = 0; i < text.length; i++) {
     const char = text[i];
     if (char === "(") depth++;
+    if (char === ")" && depth === 0) return text.slice(0, i).replace(/\s+/g, " ");
     if (char === ")") depth--;
     if (char === "," && depth === 0) return text.slice(0, i).replace(/\s+/g, " ");
   }
