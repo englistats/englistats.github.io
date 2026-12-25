@@ -1,3 +1,4 @@
+import { cleanOutput } from "./cleanOutput";
 import { parseCoefficients, type Coefficient } from "./coefficients";
 import { parseDroppedRows } from "./droppedRows";
 import { parseFormula } from "./formula";
@@ -21,7 +22,8 @@ export interface Summary {
  * Reads the whole output of summary(lm(...)). Returns null if the text has no
  * coefficient table, because then there is nothing to explain.
  */
-export function parseSummary(output: string): Summary | null {
+export function parseSummary(pasted: string): Summary | null {
+    const output = cleanOutput(pasted);
     const coefficients = parseCoefficients(output);
     if (coefficients.length === 0) return null;
 
