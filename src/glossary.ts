@@ -7,6 +7,8 @@ export const GLOSSARY = {
         "The model's starting point: the outcome it predicts when everything else in the table is 0.",
     "Estimate":
         "The number the model gives each row, also called the coefficient. For an ordinary number variable, it is how much higher or lower the outcome is, on average, for each additional unit.",
+    "Unit":
+        "Whatever a variable is measured in, such as dollars, years or percentage points. R's output doesn't say which.",
     "Standard error":
         "Roughly how far an estimate tends to be from the true number, because the data is only a sample. Smaller means more precise.",
     "t value":

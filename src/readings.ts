@@ -93,3 +93,22 @@ export function readCategoryLogOutcome(row: Coefficient, variable: string, outco
     const size = round(Math.abs(percent));
     return `In group ${group} of ${withoutFactor(variable)}, a typical ${outcome} is ${size}% ${direction(percent)} than in the baseline group${sameOthers(others)} ${baselineNote(variable)}`;
 }
+
+/**
+ * Explains a 95% confidence interval that is already in the reading's own
+ * units, such as " units" or "%". Below 0 means lower and above 0 means higher.
+ */
+export function readInterval(low: number, high: number, unit: string): string {
+    // The words show the direction, so the numbers don't need a minus sign.
+    const lowSize = round(Math.abs(low));
+    const highSize = round(Math.abs(high));
+
+    if (low < 0 && high > 0) {
+        return `This result is an estimate: the true difference could plausibly be anywhere from ${lowSize}${unit} lower to ${highSize}${unit} higher, including no difference at all (the 95% confidence interval).`;
+    }
+
+    // The reading before this one already says which direction it is.
+    const smallest = Math.min(lowSize, highSize);
+    const largest = Math.max(lowSize, highSize);
+    return `This result is an estimate: the true difference could plausibly be as small as ${smallest}${unit} or as large as ${largest}${unit} (the 95% confidence interval).`;
+}

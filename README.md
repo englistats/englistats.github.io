@@ -35,7 +35,7 @@ EngliStats explains the two rows of the table like this:
 
 > The intercept is the model's starting point: the gdp it predicts when everything else in the table is 0. That is often not a realistic case.
 >
-> For each additional unit of urbanization_pct, gdp is 87.51 units higher on average.
+> For each additional unit of urbanization_pct, gdp is 87.51 units higher on average. This result is an estimate: the true difference could plausibly be as small as 37 units or as large as 138 units (the 95% confidence interval).
 
 It also uses the last two lines to warn about a likely misreading:
 
@@ -88,13 +88,12 @@ EngliStats is in early development and is not yet available to use.
 
 - [x] Read the output of `summary(lm(...))` in R: the formula, the coefficient table, R-squared, the F-statistic, the residual standard error and the number of rows left out
 - [x] Handle output copied from R Markdown, models with weights, missing values and variables that R leaves out
-- [x] Explain the five kinds of model in the table above
+- [x] Explain the five kinds of model in the table above, with a 95% confidence interval for each result
 - [x] Warn about three common misreadings: rows with missing values, a significant model that explains little, and variables that aren't significant
 
 **Next**
 
 - [ ] Explain the results for the whole model, such as R-squared and the F-statistic
-- [ ] Add 95% confidence intervals
 - [ ] Build the web page, with a short meaning for each statistical term, such as p-value and R-squared
 - [ ] Offer a short version of the results to paste into an AI assistant
 

@@ -19,7 +19,19 @@ function output(formula: string, names: string[]): string {
 
 test("a number variable", () => {
     expect(explain(sample("simple"), "wt")).toBe(
-        "For each additional unit of wt, mpg is 5.3445 units lower on average.",
+        "For each additional unit of wt, mpg is 5.3445 units lower on average. This result is an estimate: the true difference could plausibly be as small as 4.2 units or as large as 6.49 units (the 95% confidence interval).",
+    );
+});
+
+test("a confidence interval in the same units as the sentence before it", () => {
+    expect(explain(sample("log-outcome"), "wt")).toContain("as small as 19.8% or as large as 27.6%");
+    expect(explain(sample("log-predictor"), "log(hp)")).toContain("as small as 0.0826 units or as large as 0.133 units");
+    expect(explain(sample("log-both"), "log(hp)")).toContain("as small as 0.406% or as large as 0.655%");
+});
+
+test("a confidence interval that includes 0", () => {
+    expect(explain(sample("few-rows"), "speed")).toContain(
+        "anywhere from 4.41 units lower to 9.27 units higher, including no difference at all",
     );
 });
 
@@ -37,7 +49,7 @@ test("a logged variable with a logged outcome", () => {
 
 test("a category", () => {
     expect(explain(sample("category"), "factor(cyl)6")).toBe(
-        "In group 6 of cyl, mpg is 4.2556 units lower on average than in the baseline group, comparing cases with the same wt. The baseline is the group of cyl that has no row in the table.",
+        "In group 6 of cyl, mpg is 4.2556 units lower on average than in the baseline group, comparing cases with the same wt. The baseline is the group of cyl that has no row in the table. This result is an estimate: the true difference could plausibly be as small as 1.42 units or as large as 7.09 units (the 95% confidence interval).",
     );
 });
 
@@ -84,6 +96,6 @@ test("still works when the formula is missing", () => {
 
 test("a real course project: GDP per capita and urbanization", () => {
     expect(explain(sample("gdp"), "urbanization_pct")).toBe(
-        "For each additional unit of urbanization_pct, gdp is 87.51 units higher on average.",
+        "For each additional unit of urbanization_pct, gdp is 87.51 units higher on average. This result is an estimate: the true difference could plausibly be as small as 37 units or as large as 138 units (the 95% confidence interval).",
     );
 });
