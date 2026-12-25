@@ -46,7 +46,6 @@ export function explainRow(row: Coefficient, summary: Summary): string {
         if (outcomeLogged) return readCategoryLogOutcome(row, variable, outcome, others);
         return readCategory(row, variable, outcome, others);
     }
-    // Add "logged" and "category" here.
 
     return `EngliStats can't explain ${row.name} yet.`;
 }

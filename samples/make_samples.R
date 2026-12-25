@@ -1,5 +1,8 @@
 # Regenerates every sample in this folder. Run from the project's main folder:
 #   Rscript samples/make_samples.R
+#
+# The one exception is gdp.txt, which comes from a course project whose data is
+# not in this repo.
 save <- function(name, model) {
   writeLines(capture.output(print(summary(model))), file.path("samples", paste0(name, ".txt")))
 }

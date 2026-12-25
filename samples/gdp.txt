@@ -1,0 +1,19 @@
+
+Call:
+lm(formula = gdp ~ urbanization_pct, data = CATF_urbanization_gdp)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3220.9 -1793.2  -792.3   375.2 17523.7 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)   
+(Intercept)      -1207.77    1310.11  -0.922  0.36085   
+urbanization_pct    87.51      25.19   3.474  0.00104 **
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 3403 on 52 degrees of freedom
+Multiple R-squared:  0.1884,	Adjusted R-squared:  0.1728 
+F-statistic: 12.07 on 1 and 52 DF,  p-value: 0.001042
+

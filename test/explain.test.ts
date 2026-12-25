@@ -79,3 +79,9 @@ test("still works when the formula is missing", () => {
     expect(explain(noFormula, "(Intercept)")).toContain("predicted outcome");
     expect(explain(noFormula, "wt")).toContain("can't explain");
 });
+
+test("a real course project: GDP per capita and urbanization", () => {
+    expect(explain(sample("gdp"), "urbanization_pct")).toBe(
+        "Each extra unit of urbanization_pct goes with gdp being 87.51 units higher on average.",
+    );
+});
