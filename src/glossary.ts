@@ -15,6 +15,8 @@ export const GLOSSARY = {
         "How likely a result at least this strong would be if there were really no relationship. It is not the chance that the result is wrong.",
     "Statistically significant":
         "Usually means a p-value below 0.05, so a result like this would be unlikely if there were no relationship. It doesn't mean the relationship is strong or important.",
+    "95% confidence interval":
+        "A range of values for the true number that fit the data reasonably well. If the study were repeated many times, about 95% of the ranges made this way would contain the true number.",
     "Baseline group":
         "The group of a category that R compares the other groups with. It has no row of its own in the table.",
     "Residual standard error":
