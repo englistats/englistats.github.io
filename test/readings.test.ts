@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { parseCoefficients, type Coefficient } from "../src/coefficients";
-import { readLogOutcome, readPlain } from "../src/readings";
+import { readLogBoth, readLogOutcome, readLogPredictor, readPlain } from "../src/readings";
 import { sample } from "./sample";
 
 /** Finds one row of a sample's coefficient table by name. */
@@ -32,5 +32,17 @@ test("logged outcome: a positive estimate means higher, and other variables are 
     const positive = { ...row("log-outcome", "wt"), estimate: 0.5 };
     expect(readLogOutcome(positive, "mpg", ["hp"])).toBe(
         "Each extra unit of wt goes with a typical mpg that is 64.9% higher, holding hp fixed.",
+    );
+});
+
+test("logged predictor: a 1% rise gives a change in units", () => {
+    expect(readLogPredictor(row("log-predictor", "log(hp)"), "mpg", [])).toBe(
+        "A 1% rise in hp goes with mpg being about 0.108 units lower on average.",
+    );
+});
+
+test("both logged: a 1% rise gives a percentage", () => {
+    expect(readLogBoth(row("log-both", "log(hp)"), "mpg", ["wt"])).toBe(
+        "A 1% rise in hp goes with a typical mpg that is about 0.53% lower, holding wt fixed.",
     );
 });

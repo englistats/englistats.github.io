@@ -34,3 +34,27 @@ export function readLogOutcome(row: Coefficient, outcome: string, others: string
     const size = round(Math.abs(percent));
     return `Each extra unit of ${row.name} goes with a typical ${outcome} that is ${size}% ${direction(percent)}${holding(others)}`;
 }
+
+/** Takes the log off a name, so "log(hp)" becomes "hp". */
+function withoutLog(name: string): string {
+    return name.replace(/^log\((.+)\)$/, "$1");
+}
+
+/**
+ * Explains a logged variable when the outcome isn't logged, as in mpg ~ log(hp).
+ * A 1% rise in the variable changes the outcome by about estimate / 100 units.
+ */
+export function readLogPredictor(row: Coefficient, outcome: string, others: string[]): string {
+    const change = row.estimate / 100;
+    const size = round(Math.abs(change));
+    return `A 1% rise in ${withoutLog(row.name)} goes with ${outcome} being about ${size} units ${direction(change)} on average${holding(others)}`;
+}
+
+/**
+ * Explains a logged variable when the outcome is logged too, as in
+ * log(mpg) ~ log(hp). A 1% rise goes with a change of about estimate percent.
+ */
+export function readLogBoth(row: Coefficient, outcome: string, others: string[]): string {
+    const size = round(Math.abs(row.estimate));
+    return `A 1% rise in ${withoutLog(row.name)} goes with a typical ${outcome} that is about ${size}% ${direction(row.estimate)}${holding(others)}`;
+}
