@@ -1,4 +1,4 @@
-![EngliStats](assets/englistats_logo_square.png)
+![EngliStats](assets/englistats_logo_rectangle.png)
 
 # EngliStats
 
