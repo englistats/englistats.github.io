@@ -10,10 +10,21 @@ function round(value: number): number {
     return Number(value.toPrecision(3));
 }
 
+/** Joins names into a list, such as "wt, hp and qsec". */
+function list(names: string[]): string {
+    if (names.length < 2) return names.join("");
+    return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
 /** Ends a sentence by naming the other variables in the model, if there are any. */
-function holding(others: string[]): string {
+function sameOthers(others: string[]): string {
     if (others.length === 0) return ".";
-    return `, holding ${others.join(" and ")} fixed.`;
+    return `, comparing cases with the same ${list(others)}.`;
+}
+
+/** Says which group is the baseline, since R never names it. */
+function baselineNote(variable: string): string {
+    return `The baseline is the group of ${withoutFactor(variable)} that has no row in the table.`;
 }
 
 /**
@@ -22,7 +33,7 @@ function holding(others: string[]): string {
  */
 export function readPlain(row: Coefficient, outcome: string, others: string[]): string {
     const size = Math.abs(row.estimate);
-    return `Each extra unit of ${row.name} goes with ${outcome} being ${size} units ${direction(row.estimate)} on average${holding(others)}`;
+    return `For each additional unit of ${row.name}, ${outcome} is ${size} units ${direction(row.estimate)} on average${sameOthers(others)}`;
 }
 
 /**
@@ -32,7 +43,7 @@ export function readPlain(row: Coefficient, outcome: string, others: string[]): 
 export function readLogOutcome(row: Coefficient, outcome: string, others: string[]): string {
     const percent = 100 * (Math.exp(row.estimate) - 1);
     const size = round(Math.abs(percent));
-    return `Each extra unit of ${row.name} goes with a typical ${outcome} that is ${size}% ${direction(percent)}${holding(others)}`;
+    return `For each additional unit of ${row.name}, a typical ${outcome} is ${size}% ${direction(percent)}${sameOthers(others)}`;
 }
 
 /** Takes the log off a name, so "log(hp)" becomes "hp". */
@@ -47,7 +58,7 @@ function withoutLog(name: string): string {
 export function readLogPredictor(row: Coefficient, outcome: string, others: string[]): string {
     const change = row.estimate / 100;
     const size = round(Math.abs(change));
-    return `A 1% rise in ${withoutLog(row.name)} goes with ${outcome} being about ${size} units ${direction(change)} on average${holding(others)}`;
+    return `For each 1% increase in ${withoutLog(row.name)}, ${outcome} is about ${size} units ${direction(change)} on average${sameOthers(others)}`;
 }
 
 /**
@@ -56,7 +67,7 @@ export function readLogPredictor(row: Coefficient, outcome: string, others: stri
  */
 export function readLogBoth(row: Coefficient, outcome: string, others: string[]): string {
     const size = round(Math.abs(row.estimate));
-    return `A 1% rise in ${withoutLog(row.name)} goes with a typical ${outcome} that is about ${size}% ${direction(row.estimate)}${holding(others)}`;
+    return `For each 1% increase in ${withoutLog(row.name)}, a typical ${outcome} is about ${size}% ${direction(row.estimate)}${sameOthers(others)}`;
 }
 
 /** Takes factor() off a name, so "factor(cyl)" becomes "cyl". */
@@ -72,7 +83,7 @@ function withoutFactor(name: string): string {
 export function readCategory(row: Coefficient, variable: string, outcome: string, others: string[]): string {
     const group = row.name.slice(variable.length);
     const size = Math.abs(row.estimate);
-    return `Compared with the baseline group of ${withoutFactor(variable)}, group ${group} goes with ${outcome} being ${size} units ${direction(row.estimate)} on average${holding(others)}`;
+    return `In group ${group} of ${withoutFactor(variable)}, ${outcome} is ${size} units ${direction(row.estimate)} on average than in the baseline group${sameOthers(others)} ${baselineNote(variable)}`;
 }
 
 /** The same as readCategory, for a logged outcome, so the change is a percentage. */
@@ -80,5 +91,5 @@ export function readCategoryLogOutcome(row: Coefficient, variable: string, outco
     const group = row.name.slice(variable.length);
     const percent = 100 * (Math.exp(row.estimate) - 1);
     const size = round(Math.abs(percent));
-    return `Compared with the baseline group of ${withoutFactor(variable)}, group ${group} goes with a typical ${outcome} that is ${size}% ${direction(percent)}${holding(others)}`;
+    return `In group ${group} of ${withoutFactor(variable)}, a typical ${outcome} is ${size}% ${direction(percent)} than in the baseline group${sameOthers(others)} ${baselineNote(variable)}`;
 }

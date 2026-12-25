@@ -15,7 +15,9 @@ function readIntercept(outcome: string, summary: Summary): string {
     if (summary.formula?.endsWith("~ 1")) {
         return `This model has no variables, so the intercept is the ${summary.weighted ? "weighted " : ""}average of ${outcome}.`;
     }
-    return `The intercept is the predicted ${outcome} when everything else in the model is 0, or at its baseline group. That is often not a realistic case.`;
+    const hasCategory = summary.coefficients.some((c) => classify(c, summary).kind === "category");
+    const baseline = hasCategory ? " For a category, 0 means its baseline group." : "";
+    return `The intercept is the model's starting point: the ${outcome} it predicts when everything else in the table is 0. That is often not a realistic case.${baseline}`;
 }
 
 /** Explains one row of the coefficient table in plain English. */
@@ -29,7 +31,7 @@ export function explainRow(row: Coefficient, summary: Summary): string {
         return `R left out ${row.name} because it repeats information already in the model.`;
     }
     if (kind === "combined") {
-        return `${row.name} can't be read on its own, because its effect depends on other rows in the table.`;
+        return `${row.name} can't be read on its own, because its meaning depends on other rows in the table.`;
     }
 
     if (kind === "number") {

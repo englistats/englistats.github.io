@@ -19,56 +19,60 @@ function row(sampleName: string, name: string): Coefficient {
 
 test("plain: a negative estimate means lower", () => {
     expect(readPlain(row("simple", "wt"), "mpg", [])).toBe(
-        "Each extra unit of wt goes with mpg being 5.3445 units lower on average.",
+        "For each additional unit of wt, mpg is 5.3445 units lower on average.",
     );
 });
 
 test("plain: a positive estimate means higher, and other variables are named", () => {
     expect(readPlain(row("several-variables", "qsec"), "mpg", ["wt", "hp"])).toBe(
-        "Each extra unit of qsec goes with mpg being 0.51083 units higher on average, holding wt and hp fixed.",
+        "For each additional unit of qsec, mpg is 0.51083 units higher on average, comparing cases with the same wt and hp.",
     );
+});
+
+test("three or more other variables are written as a list", () => {
+    expect(readPlain(row("simple", "wt"), "mpg", ["hp", "qsec", "drat"])).toContain("the same hp, qsec and drat.");
 });
 
 test("logged outcome: gives a percentage", () => {
     expect(readLogOutcome(row("log-outcome", "wt"), "mpg", [])).toBe(
-        "Each extra unit of wt goes with a typical mpg that is 23.8% lower.",
+        "For each additional unit of wt, a typical mpg is 23.8% lower.",
     );
 });
 
 test("logged outcome: a positive estimate means higher, and other variables are named", () => {
     const positive = { ...row("log-outcome", "wt"), estimate: 0.5 };
     expect(readLogOutcome(positive, "mpg", ["hp"])).toBe(
-        "Each extra unit of wt goes with a typical mpg that is 64.9% higher, holding hp fixed.",
+        "For each additional unit of wt, a typical mpg is 64.9% higher, comparing cases with the same hp.",
     );
 });
 
 test("logged predictor: a 1% rise gives a change in units", () => {
     expect(readLogPredictor(row("log-predictor", "log(hp)"), "mpg", [])).toBe(
-        "A 1% rise in hp goes with mpg being about 0.108 units lower on average.",
+        "For each 1% increase in hp, mpg is about 0.108 units lower on average.",
     );
 });
 
 test("both logged: a 1% rise gives a percentage", () => {
     expect(readLogBoth(row("log-both", "log(hp)"), "mpg", ["wt"])).toBe(
-        "A 1% rise in hp goes with a typical mpg that is about 0.53% lower, holding wt fixed.",
+        "For each 1% increase in hp, a typical mpg is about 0.53% lower, comparing cases with the same wt.",
     );
 });
 
 test("category: compares a group with the baseline", () => {
     expect(readCategory(row("category", "factor(cyl)6"), "factor(cyl)", "mpg", ["wt"])).toBe(
-        "Compared with the baseline group of cyl, group 6 goes with mpg being 4.2556 units lower on average, holding wt fixed.",
+        "In group 6 of cyl, mpg is 4.2556 units lower on average than in the baseline group, comparing cases with the same wt. The baseline is the group of cyl that has no row in the table.",
     );
 });
 
 test("category: works when the variable is text, without factor()", () => {
     expect(readCategory(row("category-text", "Speciesvirginica"), "Species", "Sepal.Length", [])).toBe(
-        "Compared with the baseline group of Species, group virginica goes with Sepal.Length being 1.582 units higher on average.",
+        "In group virginica of Species, Sepal.Length is 1.582 units higher on average than in the baseline group. The baseline is the group of Species that has no row in the table.",
     );
 });
 
 test("category with a logged outcome: gives a percentage", () => {
     const logged = { ...row("category", "factor(cyl)6"), estimate: -0.2 };
     expect(readCategoryLogOutcome(logged, "factor(cyl)", "mpg", [])).toBe(
-        "Compared with the baseline group of cyl, group 6 goes with a typical mpg that is 18.1% lower.",
+        "In group 6 of cyl, a typical mpg is 18.1% lower than in the baseline group. The baseline is the group of cyl that has no row in the table.",
     );
 });

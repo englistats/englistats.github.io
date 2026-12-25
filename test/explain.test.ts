@@ -19,7 +19,7 @@ function output(formula: string, names: string[]): string {
 
 test("a number variable", () => {
     expect(explain(sample("simple"), "wt")).toBe(
-        "Each extra unit of wt goes with mpg being 5.3445 units lower on average.",
+        "For each additional unit of wt, mpg is 5.3445 units lower on average.",
     );
 });
 
@@ -37,23 +37,25 @@ test("a logged variable with a logged outcome", () => {
 
 test("a category", () => {
     expect(explain(sample("category"), "factor(cyl)6")).toBe(
-        "Compared with the baseline group of cyl, group 6 goes with mpg being 4.2556 units lower on average, holding wt fixed.",
+        "In group 6 of cyl, mpg is 4.2556 units lower on average than in the baseline group, comparing cases with the same wt. The baseline is the group of cyl that has no row in the table.",
     );
 });
 
 test("a category with a logged outcome", () => {
     const logged = output("log(mpg) ~ factor(cyl)", ["(Intercept)", "factor(cyl)6"]);
-    expect(explain(logged, "factor(cyl)6")).toContain("group 6 goes with a typical mpg that is 64.9% higher");
+    expect(explain(logged, "factor(cyl)6")).toContain("In group 6 of cyl, a typical mpg is 64.9% higher");
 });
 
 test("an intercept", () => {
     expect(explain(sample("simple"), "(Intercept)")).toContain("often not a realistic case");
+    expect(explain(sample("simple"), "(Intercept)")).not.toContain("category");
+    expect(explain(sample("category"), "(Intercept)")).toContain("For a category, 0 means its baseline group.");
     expect(explain(sample("intercept-only"), "(Intercept)")).toContain("average of mpg");
 });
 
 test("a variable R dropped, which the other rows must not hold fixed", () => {
     expect(explain(sample("redundant-variable"), "wt_doubled")).toContain("R left out wt_doubled");
-    expect(explain(sample("redundant-variable"), "wt")).not.toContain("holding");
+    expect(explain(sample("redundant-variable"), "wt")).not.toContain("comparing");
 });
 
 test("rows that can't be read alone", () => {
@@ -76,12 +78,12 @@ test("says so when it doesn't know how to read a row", () => {
 
 test("still works when the formula is missing", () => {
     const noFormula = sample("simple").split("Residuals:")[1];
-    expect(explain(noFormula, "(Intercept)")).toContain("predicted outcome");
+    expect(explain(noFormula, "(Intercept)")).toContain("the outcome it predicts");
     expect(explain(noFormula, "wt")).toContain("can't explain");
 });
 
 test("a real course project: GDP per capita and urbanization", () => {
     expect(explain(sample("gdp"), "urbanization_pct")).toBe(
-        "Each extra unit of urbanization_pct goes with gdp being 87.51 units higher on average.",
+        "For each additional unit of urbanization_pct, gdp is 87.51 units higher on average.",
     );
 });

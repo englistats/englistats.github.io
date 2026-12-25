@@ -14,9 +14,9 @@ Regression output is a dense table of numbers with little explanation. It doesn'
 
 ## Solution
 
-EngliStats will turn regression output into clear, everyday language. It will explain what the results say and point out where they are commonly misread. The finished tool will be a free web page: paste in the output from R, and read the explanation.
+EngliStats will turn regression output into clear, everyday language. It will explain what the results say and point out where they are commonly misread. It will also explain the statistical terms behind them, so that readers come away understanding their analysis better, not just with a simpler version of it. The finished tool will be a free web page: paste in the output from R, and read the explanation.
 
-The part that reads and explains the output already works. The warnings and the web page are still to come.
+The part that reads the output, explains it and warns about common misreadings already works. The web page is still to come.
 
 ## Example
 
@@ -26,13 +26,20 @@ This is the result from the project that inspired EngliStats, relating the share
                  Estimate Std. Error t value Pr(>|t|)
 (Intercept)      -1207.77    1310.11  -0.922  0.36085
 urbanization_pct    87.51      25.19   3.474  0.00104 **
+
+Multiple R-squared:  0.1884,	Adjusted R-squared:  0.1728
+F-statistic: 12.07 on 1 and 52 DF,  p-value: 0.001042
 ```
 
-EngliStats explains the same two rows like this:
+EngliStats explains the two rows of the table like this:
 
-> The intercept is the predicted gdp when everything else in the model is 0, or at its baseline group. That is often not a realistic case.
+> The intercept is the model's starting point: the gdp it predicts when everything else in the table is 0. That is often not a realistic case.
 >
-> Each extra unit of urbanization_pct goes with gdp being 87.51 units higher on average.
+> For each additional unit of urbanization_pct, gdp is 87.51 units higher on average.
+
+It also uses the last two lines to warn about a likely misreading:
+
+> This model is statistically significant, but that doesn't mean the relationship is strong. Its R-squared is 0.1884, which means it accounts for only about 19% of the differences in gdp. The rest comes from things that aren't in the model, or from chance.
 
 ## How it works
 
@@ -54,7 +61,7 @@ Each step hands its result to the next. This is what happens to the `urbanizatio
 | **1. Clean** | Removes the `##` marks that R Markdown adds to each line | Nothing to remove here |
 | **2. Read** | Finds each number and records what it is | Estimate 87.51, standard error 25.19, p-value 0.00104 |
 | **3. Recognize** | Compares the row with the model's formula, `gdp ~ urbanization_pct`, to see what kind of variable it is | A number, with neither side on a log scale |
-| **4. Explain** | Picks the sentence that fits that kind of variable and fills in the numbers | "Each extra unit of urbanization_pct goes with…" |
+| **4. Explain** | Picks the sentence that fits that kind of variable and fills in the numbers | "For each additional unit of urbanization_pct…" |
 
 The same number means different things in different models, so the formula decides how it should be read.
 
@@ -62,15 +69,15 @@ The same number means different things in different models, so the formula decid
 
 | Kind of model | Example | How it is explained |
 |---|---|---|
-| Number variable | `mpg ~ wt` | Each extra unit of wt goes with mpg being 5.3445 units lower on average. |
-| Logged outcome | `log(mpg) ~ wt` | Each extra unit of wt goes with a typical mpg that is 23.8% lower. |
-| Logged variable | `mpg ~ log(hp)` | A 1% rise in hp goes with mpg being about 0.108 units lower on average. |
-| Both logged | `log(mpg) ~ log(hp)` | A 1% rise in hp goes with a typical mpg that is about 0.53% lower. |
-| Category | `mpg ~ wt + factor(cyl)` | Compared with the baseline group of cyl, group 6 goes with mpg being 4.2556 units lower on average, holding wt fixed. |
+| Number variable | `mpg ~ wt` | For each additional unit of wt, mpg is 5.3445 units lower on average. |
+| Logged outcome | `log(mpg) ~ wt` | For each additional unit of wt, a typical mpg is 23.8% lower. |
+| Logged variable | `mpg ~ log(hp)` | For each 1% increase in hp, mpg is about 0.108 units lower on average. |
+| Both logged | `log(mpg) ~ log(hp)` | For each 1% increase in hp, a typical mpg is about 0.53% lower. |
+| Category | `mpg ~ wt + factor(cyl)` | In group 6 of cyl, mpg is 4.2556 units lower on average than in the baseline group, comparing cases with the same wt. The baseline is the group of cyl that has no row in the table. |
 
 Two principles shape every sentence:
 
-- **No claims about cause.** Explanations say "goes with", because a regression on its own does not show that one thing causes another.
+- **No claims about cause.** Explanations say that one value is higher or lower alongside another, not that one changes the other, because a regression on its own does not show that one thing causes another.
 - **No guessing.** Some rows cannot be read alone, such as those in interactions and curves. EngliStats says so, and it also says when it does not recognize a model.
 
 ## Status
@@ -82,13 +89,13 @@ EngliStats is in early development and is not yet available to use.
 - [x] Read the output of `summary(lm(...))` in R: the formula, the coefficient table, R-squared, the F-statistic, the residual standard error and the number of rows left out
 - [x] Handle output copied from R Markdown, models with weights, missing values and variables that R leaves out
 - [x] Explain the five kinds of model in the table above
+- [x] Warn about three common misreadings: rows with missing values, a significant model that explains little, and variables that aren't significant
 
 **Next**
 
-- [ ] Warn about common misreadings, such as treating a significant result as a large one
 - [ ] Explain the results for the whole model, such as R-squared and the F-statistic
 - [ ] Add 95% confidence intervals
-- [ ] Build the web page
+- [ ] Build the web page, with a short meaning for each statistical term, such as p-value and R-squared
 - [ ] Offer a short version of the results to paste into an AI assistant
 
 **Later**
@@ -100,7 +107,7 @@ EngliStats is in early development and is not yet available to use.
 
 | Folder | Contents |
 |---|---|
-| `src` | The code. `summary.ts` covers steps 1 and 2, `terms.ts` step 3, and `explain.ts` and `readings.ts` step 4 |
+| `src` | The code. `summary.ts` covers steps 1 and 2, `terms.ts` step 3, and `explain.ts` and `readings.ts` step 4. `warnings.ts` checks for common misreadings, and `glossary.ts` holds the meanings of statistical terms |
 | `samples` | Real R outputs used to check the code |
 | `test` | Automated tests that compare the results with the expected numbers and sentences |
 
