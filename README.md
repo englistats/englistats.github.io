@@ -6,9 +6,9 @@
 [![TypeScript](https://img.shields.io/badge/Language-TypeScript-1f3fd1?labelColor=1b1b1f)](./src)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f3fd1?labelColor=1b1b1f)](./LICENSE)
 
-**EngliStats** turns the regression output of `summary(lm(...))` in R into plain English. It explains what each number means, says how certain it is, and warns about results that are commonly misread.
+**EngliStats** turns the regression output of `summary(lm(...))` in R into plain English. It explains the main numbers, gives a range for each estimate it explains, and warns about three common misreadings.
 
-It simplifies the output without hiding the statistics. Terms such as R-squared, p-value and confidence interval are named and explained, so that readers understand their analysis better and don't just get a shorter version of it.
+It aims to simplify the output without hiding the statistics. Terms such as R-squared and confidence interval stay in the explanations, and a glossary gives their meanings, to help readers understand their analysis and not just get a shorter version of it.
 
 Think of it as a translation layer: R does the calculations, and EngliStats explains the result.
 
@@ -66,10 +66,10 @@ Every sentence above is the exact text the code produces for that output.
 ## Key Features
 
 - **Plain English:** Explains each row of the coefficient table, and then the model as a whole.
-- **Aware of the model:** Reads the formula first, so logged variables and categories get the right interpretation.
-- **Honest about uncertainty:** Works out a 95% confidence interval for each result it explains.
-- **Warns about misreadings:** Points out weak models, results that aren't significant, and missing rows.
-- **Teaches the terms:** Names each statistical term and explains it, instead of leaving it out.
+- **Aware of the model:** Reads the formula first, so variables inside `log()` and categories are interpreted differently from ordinary numbers.
+- **Shows uncertainty:** Works out a 95% confidence interval for each variable it explains.
+- **Warns about three misreadings:** Points out significant but weak models, results that aren't significant, and missing rows.
+- **Includes a glossary:** Gives short meanings for 14 statistical terms, which the web page will show next to the numbers.
 - **Predictable:** Uses fixed rules and no AI, so the same output always gives the same explanation.
 
 ## When Not to Use EngliStats
@@ -271,9 +271,9 @@ All the samples except `gdp.txt` use datasets that come with R, and [`make_sampl
 ## Roadmap
 
 - [x] Read the output of `summary(lm(...))`
-- [x] Explain each row, with a 95% confidence interval
+- [x] Explain each row, with a 95% confidence interval for the variables
 - [x] Explain the model as a whole
-- [x] Warn about common misreadings
+- [x] Warn about three common misreadings
 - [ ] Build the web page, with the meaning of each term next to the numbers
 - [ ] Offer a short version of the results to paste into an AI assistant
 - [ ] Publish an npm package
