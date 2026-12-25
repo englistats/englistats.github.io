@@ -58,3 +58,27 @@ export function readLogBoth(row: Coefficient, outcome: string, others: string[])
     const size = round(Math.abs(row.estimate));
     return `A 1% rise in ${withoutLog(row.name)} goes with a typical ${outcome} that is about ${size}% ${direction(row.estimate)}${holding(others)}`;
 }
+
+/** Takes factor() off a name, so "factor(cyl)" becomes "cyl". */
+function withoutFactor(name: string): string {
+    return name.replace(/^factor\((.+)\)$/, "$1");
+}
+
+/**
+ * Explains one group of a category, as in the row "factor(cyl)6". R joins the
+ * variable and the group into one name, so the variable is passed in to split it.
+ * R never prints the baseline group, so the sentence can only call it that.
+ */
+export function readCategory(row: Coefficient, variable: string, outcome: string, others: string[]): string {
+    const group = row.name.slice(variable.length);
+    const size = Math.abs(row.estimate);
+    return `Compared with the baseline group of ${withoutFactor(variable)}, group ${group} goes with ${outcome} being ${size} units ${direction(row.estimate)} on average${holding(others)}`;
+}
+
+/** The same as readCategory, for a logged outcome, so the change is a percentage. */
+export function readCategoryLogOutcome(row: Coefficient, variable: string, outcome: string, others: string[]): string {
+    const group = row.name.slice(variable.length);
+    const percent = 100 * (Math.exp(row.estimate) - 1);
+    const size = round(Math.abs(percent));
+    return `Compared with the baseline group of ${withoutFactor(variable)}, group ${group} goes with a typical ${outcome} that is ${size}% ${direction(percent)}${holding(others)}`;
+}

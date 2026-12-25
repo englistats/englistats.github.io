@@ -1,6 +1,13 @@
 import { expect, test } from "vitest";
 import { parseCoefficients, type Coefficient } from "../src/coefficients";
-import { readLogBoth, readLogOutcome, readLogPredictor, readPlain } from "../src/readings";
+import {
+    readCategory,
+    readCategoryLogOutcome,
+    readLogBoth,
+    readLogOutcome,
+    readLogPredictor,
+    readPlain,
+} from "../src/readings";
 import { sample } from "./sample";
 
 /** Finds one row of a sample's coefficient table by name. */
@@ -44,5 +51,24 @@ test("logged predictor: a 1% rise gives a change in units", () => {
 test("both logged: a 1% rise gives a percentage", () => {
     expect(readLogBoth(row("log-both", "log(hp)"), "mpg", ["wt"])).toBe(
         "A 1% rise in hp goes with a typical mpg that is about 0.53% lower, holding wt fixed.",
+    );
+});
+
+test("category: compares a group with the baseline", () => {
+    expect(readCategory(row("category", "factor(cyl)6"), "factor(cyl)", "mpg", ["wt"])).toBe(
+        "Compared with the baseline group of cyl, group 6 goes with mpg being 4.2556 units lower on average, holding wt fixed.",
+    );
+});
+
+test("category: works when the variable is text, without factor()", () => {
+    expect(readCategory(row("category-text", "Speciesvirginica"), "Species", "Sepal.Length", [])).toBe(
+        "Compared with the baseline group of Species, group virginica goes with Sepal.Length being 1.582 units higher on average.",
+    );
+});
+
+test("category with a logged outcome: gives a percentage", () => {
+    const logged = { ...row("category", "factor(cyl)6"), estimate: -0.2 };
+    expect(readCategoryLogOutcome(logged, "factor(cyl)", "mpg", [])).toBe(
+        "Compared with the baseline group of cyl, group 6 goes with a typical mpg that is 18.1% lower.",
     );
 });
