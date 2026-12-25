@@ -27,6 +27,7 @@ This is the result from the project that inspired EngliStats, relating the share
 (Intercept)      -1207.77    1310.11  -0.922  0.36085
 urbanization_pct    87.51      25.19   3.474  0.00104 **
 
+Residual standard error: 3403 on 52 degrees of freedom
 Multiple R-squared:  0.1884,	Adjusted R-squared:  0.1728
 F-statistic: 12.07 on 1 and 52 DF,  p-value: 0.001042
 ```
@@ -37,7 +38,15 @@ EngliStats explains the two rows of the table like this:
 >
 > For each additional unit of urbanization_pct, gdp is 87.51 units higher on average. This result is an estimate: the true difference could plausibly be as small as 37 units or as large as 138 units (the 95% confidence interval).
 
-It also uses the last two lines to warn about a likely misreading:
+It also explains the model as a whole:
+
+> R-squared is 0.1884, so the model accounts for about 19% of the differences in gdp.
+>
+> The F-statistic tests the whole model at once. Its p-value is 0.001042, so a result like this would be unlikely if none of the variables were related to gdp.
+>
+> The model's predictions of gdp are typically off by about 3403 units (the residual standard error).
+
+Finally, it uses the last two lines to warn about a likely misreading:
 
 > This model is statistically significant, but that doesn't mean the relationship is strong. Its R-squared is 0.1884, which means it accounts for only about 19% of the differences in gdp. The rest comes from things that aren't in the model, or from chance.
 
@@ -89,11 +98,11 @@ EngliStats is in early development and is not yet available to use.
 - [x] Read the output of `summary(lm(...))` in R: the formula, the coefficient table, R-squared, the F-statistic, the residual standard error and the number of rows left out
 - [x] Handle output copied from R Markdown, models with weights, missing values and variables that R leaves out
 - [x] Explain the five kinds of model in the table above, with a 95% confidence interval for each result
+- [x] Explain the results for the whole model: R-squared, the F-statistic and the residual standard error
 - [x] Warn about three common misreadings: rows with missing values, a significant model that explains little, and variables that aren't significant
 
 **Next**
 
-- [ ] Explain the results for the whole model, such as R-squared and the F-statistic
 - [ ] Build the web page, with a short meaning for each statistical term, such as p-value and R-squared
 - [ ] Offer a short version of the results to paste into an AI assistant
 
@@ -106,7 +115,7 @@ EngliStats is in early development and is not yet available to use.
 
 | Folder | Contents |
 |---|---|
-| `src` | The code. `summary.ts` covers steps 1 and 2, `terms.ts` step 3, and `explain.ts` and `readings.ts` step 4. `warnings.ts` checks for common misreadings, and `glossary.ts` holds the meanings of statistical terms |
+| `src` | The code. `summary.ts` covers steps 1 and 2, `terms.ts` step 3, and `explain.ts`, `readings.ts` and `model.ts` step 4. `warnings.ts` checks for common misreadings, and `glossary.ts` holds the meanings of statistical terms |
 | `samples` | Real R outputs used to check the code |
 | `test` | Automated tests that compare the results with the expected numbers and sentences |
 

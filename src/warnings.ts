@@ -1,3 +1,4 @@
+import { hasIntercept, outcomeName } from "./model";
 import type { Summary } from "./summary";
 
 /** Warns when R left out rows, because the results say nothing about them. */
@@ -18,14 +19,13 @@ export function warnWeakFit(summary: Summary): string | null {
     if (fStatistic === null || rSquared === null) return null;
 
     // Without an intercept, R works out R-squared differently, so it can't be read this way.
-    if (!summary.coefficients.some((c) => c.name === "(Intercept)")) return null;
+    if (!hasIntercept(summary)) return null;
 
     if (fStatistic.pValue >= 0.05) return null;
     if (rSquared.multiple >= 0.25) return null;
 
     const percent = Number((100 * rSquared.multiple).toPrecision(2));
-    const outcome = summary.formula?.split("~")[0].trim() ?? "the outcome";
-    return `This model is statistically significant, but that doesn't mean the relationship is strong. Its R-squared is ${rSquared.multiple}, which means it accounts for only about ${percent}% of the differences in ${outcome}. The rest comes from things that aren't in the model, or from chance.`;
+    return `This model is statistically significant, but that doesn't mean the relationship is strong. Its R-squared is ${rSquared.multiple}, which means it accounts for only about ${percent}% of the differences in ${outcomeName(summary)}. The rest comes from things that aren't in the model, or from chance.`;
 }
 
 /**
