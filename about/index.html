@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <title>About EngliStats</title>
+    <meta name="description" content="Where EngliStats came from, who it is for, why you can trust it, and what happens to your data.">
+    <link rel="canonical" href="https://englistats.github.io/about/">
+    <link rel="icon" href="/icon.png">
+    <meta property="og:title" content="About EngliStats">
+    <meta property="og:description" content="Where EngliStats came from, who it is for, why you can trust it, and what happens to your data.">
+    <meta property="og:url" content="https://englistats.github.io/about/">
+    <meta property="og:image" content="https://englistats.github.io/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<!-- header -->
+<main class="about">
+<div class="lead">
+    <h1>About EngliStats</h1>
+    <p>EngliStats takes what R prints for a linear regression and writes out what each number means. It keeps terms like p-value and R-squared, and explains them as it goes. The <a href="/docs/">docs</a> show how to use it and how it works.</p>
+</div>
+
+<section>
+    <h2>Where it came from</h2>
+    <div>
+        <p class="main-point">EngliStats is made by <a href="https://github.com/arnabkk">Arnab Karmokar</a>, a Computer Science and Statistics student at the University of Toronto.</p>
+        <p>It was inspired by a statistics project Arnab completed in 2026, on how urbanization relates to GDP per capita across 54 African countries. The results from that project are now <a href="/demo/">the demo</a>.</p>
+        <p>One of Arnab's friends was taking statistics for the first time and struggled with the concepts, especially with connecting the R code to what it all means. EngliStats is meant to help anyone in that position.</p>
+    </div>
+</section>
+
+<section>
+    <h2>Who it's for</h2>
+    <div>
+        <p class="main-point">Students, and anyone who uses R but isn't sure how to read the output.</p>
+        <p>You need to be able to run <code>lm()</code> in R. You don't need to know what a standard error or a p-value is, because the results and the <a href="/glossary/">glossary</a> explain them.</p>
+    </div>
+</section>
+
+<section>
+    <h2>Why you can trust it</h2>
+    <div>
+        <p class="main-point">Every sentence comes from a fixed rule, and no AI is involved.</p>
+        <p>The same output always gets the same explanation. The <a href="/docs/reference/">technical reference</a> lists the rules, the formulas and what EngliStats doesn't cover, so you can check them yourself.</p>
+        <p>The rules are tested on 21 real R outputs, and the confidence interval is checked against R's own.</p>
+    </div>
+</section>
+
+<section>
+    <h2>Your data</h2>
+    <div>
+        <p class="main-point">What you paste is never uploaded.</p>
+        <p>Everything runs in your browser, and nothing you paste is sent anywhere or saved.</p>
+    </div>
+</section>
+
+<section>
+    <h2>The project</h2>
+    <div>
+        <p class="main-point">EngliStats is free and open source.</p>
+        <p>The <a href="https://github.com/englistats/englistats.github.io">code is on GitHub</a>, under the MIT License.</p>
+        <p>If an explanation looks wrong, <a href="https://github.com/englistats/englistats.github.io/issues">report it on GitHub</a> and include the R output. Reports are public, so leave out anything private.</p>
+        <p>Planned next: a short version of the results to paste into an AI assistant, an npm package, and support for Python.</p>
+    </div>
+</section>
+</main>
+<!-- footer -->
+</body>
+</html>

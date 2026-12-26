@@ -10,6 +10,7 @@ save <- function(name, model) {
 save("simple", lm(mpg ~ wt, data = mtcars))
 save("several-variables", lm(mpg ~ wt + hp + qsec, data = mtcars))
 save("category", lm(mpg ~ wt + factor(cyl), data = mtcars))
+save("dataset-names", lm(mtcars$mpg ~ mtcars$wt + as.factor(mtcars$cyl)))
 save("category-text", lm(Sepal.Length ~ Species, data = iris))
 save("log-outcome", lm(log(mpg) ~ wt, data = mtcars))
 save("log-predictor", lm(mpg ~ log(hp), data = mtcars))
@@ -33,3 +34,6 @@ save("long-formula", lm(fuel_economy_highway ~ engine_displacement + gross_horse
 
 options(show.signif.stars = FALSE)
 save("no-stars", lm(mpg ~ wt, data = mtcars))
+
+options(show.signif.stars = TRUE, OutDec = ",")
+save("decimal-comma", lm(mpg ~ wt, data = mtcars))

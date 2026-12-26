@@ -55,9 +55,9 @@ function inside(name: string, text: string): string | null {
     return NAME.test(content) ? content : null;
 }
 
-/** The variable's own name, without log() or factor() around it. */
+/** The variable's own name, without log(), factor() or as.factor() around it. */
 function bareName(text: string): string {
-    return inside("log", text) ?? inside("factor", text) ?? text;
+    return inside("log", text) ?? inside("factor", text) ?? inside("as.factor", text) ?? text;
 }
 
 /** True when a piece of the formula uses the variable anywhere inside it. */

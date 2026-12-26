@@ -1,0 +1,1107 @@
+@import "@fontsource-variable/newsreader/index.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+/* As in the logo: English is set in the serif, and anything from R in the code font. */
+:root {
+    color-scheme: light;
+    --blue: #1f3fd1;
+    --on-blue: #b9c7ff;
+    --deep-blue: #142a92;
+    --page: #ffffff;
+    --ink: #15191f;
+    --quiet: #565d6b;
+    --line: #d9deea;
+    --tint: #eaeeff;
+    --accent: var(--blue);
+    --serif: "Newsreader Variable", Georgia, serif;
+    --code: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    --side: clamp(20px, 3vw, 48px);
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: clip;
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 17px/1.4 var(--serif);
+}
+
+h1, h2, h3, p, ul, dl, dd {
+    margin: 0;
+}
+
+h2 {
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+code {
+    font-family: var(--code);
+    font-size: 0.84em;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: var(--accent);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* The pages turn on a fade between them, during which the menu stays where it is */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: 0.18s;
+}
+
+/* The bar at the top of every page */
+
+header {
+    view-transition-name: menu;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 24px;
+    padding: 8px var(--side);
+    border-bottom: 1px solid #4a64dd;
+    background: var(--blue);
+    color: #ffffff;
+}
+
+header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header nav {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+}
+
+.github {
+    padding: 8px 0 8px 16px;
+    border-left: 1px solid #4a64dd;
+}
+
+.github:hover {
+    color: var(--on-blue);
+}
+
+.github svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+@media (max-width: 640px) {
+    header nav {
+        flex-basis: 100%;
+        order: 1;
+    }
+}
+
+header nav a {
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+header nav a:hover, header nav a[aria-current] {
+    border-bottom-color: var(--on-blue);
+}
+
+/* The blue side: what R printed */
+
+.tool:not(.open) {
+    display: grid;
+}
+
+.paste {
+    display: grid;
+    align-items: center;
+    background: var(--blue);
+    color: #ffffff;
+}
+
+/* As tall as before it opened, so nothing jumps: the screen without the menu and the footer */
+.open .paste {
+    min-height: calc(100vh - 127px);
+}
+
+.paste-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: calc(860px + 2 * var(--side));
+    margin: 0 auto;
+    /* More space below than above, which looks more centered than equal space */
+    padding: 24px var(--side) max(28px, 6vh);
+    text-align: center;
+}
+
+.intro {
+    margin-bottom: 12px;
+    color: #dfe5ff;
+    font-size: 19px;
+    text-wrap: balance;
+}
+
+header :focus-visible, .paste :focus-visible {
+    outline-color: #ffffff;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.logo span {
+    margin-left: 0.03em;
+    color: var(--on-blue);
+    font-family: var(--code);
+    font-size: 0.86em;
+    letter-spacing: -0.045em;
+}
+
+.big-logo {
+    margin-bottom: 14px;
+    font-size: clamp(60px, 7vw, 88px);
+}
+
+h1 {
+    font-size: clamp(32px, 3vw, 44px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.paste h1 {
+    font-size: clamp(28px, 3vw, 36px);
+}
+
+.box {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--page);
+    box-shadow: 0 18px 50px rgb(6 14 66 / 0.45);
+    color: var(--ink);
+    text-align: left;
+}
+
+.box:has(input:focus-visible, textarea:focus-visible) {
+    outline: 3px solid var(--on-blue);
+    outline-offset: 3px;
+}
+
+.box label {
+    padding: 14px 22px 0;
+    color: var(--accent);
+    font-size: 17px;
+}
+
+#function, #result {
+    width: 100%;
+    padding: 6px 22px 14px;
+    border: 0;
+    outline: none;
+    background: none;
+    color: inherit;
+    font: 16px/1.5 var(--code);
+}
+
+#function {
+    border-bottom: 1px solid var(--line);
+}
+
+#result {
+    /* What is left of the screen, so the whole page fits on it */
+    height: clamp(92px, 100vh - 613px, 340px);
+    resize: vertical;
+}
+
+@media (max-width: 640px) {
+    #result {
+        height: clamp(92px, 100vh - 710px, 340px);
+    }
+}
+
+#function::placeholder, #result::placeholder {
+    color: var(--quiet);
+    opacity: 1;
+}
+
+#problem {
+    padding: 12px 22px;
+    background: var(--tint);
+}
+
+#problem:empty {
+    display: none;
+}
+
+#problem h2 {
+    font-size: 19px;
+}
+
+#problem p {
+    margin-top: 2px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.actions button, .actions a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.actions a:hover {
+    background: var(--tint);
+}
+
+.actions button {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #ffffff;
+}
+
+.actions button:hover {
+    background: var(--deep-blue);
+}
+
+.actions :focus-visible {
+    outline-color: var(--accent);
+}
+
+.private {
+    margin: 0 10px 0 auto;
+    color: var(--quiet);
+    font-size: 16px;
+}
+
+/* The results are below the box, and closed until there are any */
+
+.tool:not(.open) #results, .tool:not(.open) .to-start, .open .to-demo {
+    display: none;
+}
+
+/* The demo: an introduction beside what R prints, with nothing to fill in */
+
+.demo {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-items: center;
+    gap: 36px 64px;
+    min-height: calc(100vh - 55px);
+    padding: 40px max(var(--side), 50vw - 600px) 16px;
+    background: var(--blue);
+    color: #ffffff;
+}
+
+.demo h1 {
+    font-size: clamp(36px, 4.4vw, 58px);
+}
+
+.demo div p {
+    max-width: 44ch;
+    margin: 18px 0 24px;
+    color: #dfe5ff;
+    font-size: 20px;
+}
+
+.demo a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+.demo :focus-visible {
+    outline-color: #ffffff;
+}
+
+.example {
+    margin: 0;
+}
+
+.example dt {
+    margin-bottom: 8px;
+    color: var(--on-blue);
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.example dd + dt {
+    margin-top: 20px;
+}
+
+pre {
+    margin: 0;
+    padding: 18px 24px;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--deep-blue);
+    font: 14px/1.7 var(--code);
+    tab-size: 4;
+}
+
+.more {
+    color: #ffffff;
+    text-align: center;
+}
+
+@media (min-width: 1000px) {
+    .demo {
+        grid-template-columns: minmax(360px, 1fr) minmax(0, auto);
+    }
+
+    .demo .more {
+        grid-column: 1 / -1;
+    }
+}
+
+/* The menu takes two lines on a phone */
+@media (max-width: 640px) {
+    .demo {
+        grid-template-rows: auto 1fr auto;
+        align-items: start;
+        min-height: calc(100vh - 97px);
+    }
+}
+
+/* The results: the key numbers first, then what they mean */
+
+#results {
+    max-width: calc(940px + 2 * var(--side));
+    margin: 0 auto;
+    padding: 72px var(--side);
+    outline: none;
+}
+
+#results section + section {
+    margin-top: 88px;
+}
+
+#results h2 {
+    font-size: clamp(30px, 3vw, 38px);
+}
+
+h3 {
+    color: var(--accent);
+    font-size: 19px;
+    font-weight: 500;
+}
+
+/* The key numbers */
+
+.numbers {
+    margin-top: 32px;
+}
+
+.meaning {
+    /* Two lines, so the table stays in place when a meaning appears */
+    min-height: 2.8em;
+    margin-top: 4px;
+    color: var(--quiet);
+}
+
+.numbers button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--quiet);
+    font-size: 16px;
+    line-height: 1.2;
+    text-align: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+}
+
+.numbers button:hover, .numbers button[aria-pressed="true"] {
+    color: var(--accent);
+    text-decoration-style: solid;
+}
+
+:where(#results) table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+:where(#results) th, :where(#results) td {
+    padding: 12px 0 12px 20px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    text-align: right;
+    vertical-align: baseline;
+}
+
+:where(#results) thead th, :where(#results) thead td {
+    padding-block: 0;
+    border-bottom: 2px solid var(--accent);
+}
+
+:where(#results) tbody th {
+    padding-left: 0;
+    text-align: left;
+}
+
+:where(#results) tbody td, .pairs dd {
+    font: 500 16px/1.4 var(--code);
+}
+
+:where(#results) tbody td {
+    white-space: nowrap;
+}
+
+.pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px 20px;
+    margin: 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.pairs dt {
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* On a phone, each row becomes a small block with labels, so nothing is cut off */
+@media (max-width: 700px) {
+    /* The labels in the blocks can't be selected, so their line isn't needed */
+    :where(#results) thead, .meaning:has(+ table) {
+        display: none;
+    }
+
+    :where(#results) table, :where(#results) tbody {
+        display: block;
+    }
+
+    :where(#results) tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 20px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    :where(#results) tbody th, :where(#results) tbody td {
+        padding: 0;
+        border: 0;
+        text-align: left;
+    }
+
+    :where(#results) tbody th {
+        grid-column: 1 / -1;
+        color: var(--accent);
+    }
+
+    :where(#results) td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--quiet);
+        font: 16px/1.3 var(--serif);
+        white-space: normal;
+    }
+
+    .pairs {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* What they mean, with the names beside the sentences if there is room */
+
+#results article {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+#results article:last-child {
+    border-bottom: 0;
+}
+
+#results article p {
+    margin-top: 12px;
+    font-size: 18px;
+}
+
+#results article .main-point {
+    margin-top: 8px;
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.3;
+    text-wrap: pretty;
+}
+
+#results .warnings {
+    margin-top: 36px;
+    padding: 28px 32px;
+    border-radius: 12px;
+    background: var(--tint);
+}
+
+.warnings ul {
+    display: grid;
+    gap: 14px;
+    margin-top: 8px;
+    padding: 0;
+    font-size: 18px;
+    list-style: none;
+}
+
+@media (min-width: 900px) {
+    #results article:not(.warnings) {
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        column-gap: 40px;
+    }
+
+    #results article:not(.warnings) > * {
+        grid-column: 2;
+    }
+
+    #results article:not(.warnings) > h3 {
+        grid-row: 1 / span 9;
+        grid-column: 1;
+    }
+
+    #results article .main-point {
+        margin-top: -4px;
+    }
+}
+
+/* The confidence interval, drawn against a line at 0 */
+
+.interval {
+    position: relative;
+    height: 44px;
+    margin-top: 32px;
+}
+
+.interval::before {
+    content: "";
+    position: absolute;
+    inset: 30px 0 auto;
+    border-top: 1px solid var(--line);
+}
+
+.interval i {
+    position: absolute;
+    font-style: normal;
+}
+
+.zero {
+    top: 2px;
+    bottom: 2px;
+    border-left: 2px dashed var(--quiet);
+}
+
+.zero span {
+    position: absolute;
+    top: -4px;
+    color: var(--quiet);
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.zero.right span {
+    left: 8px;
+}
+
+.zero.left span {
+    right: 10px;
+}
+
+.bar {
+    top: 25px;
+    height: 11px;
+    border-radius: 6px;
+    background: var(--accent);
+    opacity: 0.4;
+}
+
+.dot {
+    top: 22px;
+    width: 17px;
+    height: 17px;
+    margin-left: -8px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* "Scroll for more" fades in and out, and each part of the results fades in on the way down */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .more {
+        animation: fade 3s ease-in-out infinite;
+    }
+
+    @supports (animation-timeline: view()) {
+        #results article {
+            animation: arrive linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+        }
+    }
+}
+
+@keyframes fade {
+    0%, 100% {
+        opacity: 0.4;
+    }
+
+    30%, 80% {
+        opacity: 1;
+    }
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+}
+
+/* The license and copyright at the bottom of every page */
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    display: grid;
+    gap: 3px;
+    padding: 13px var(--side);
+    border-top: 1px solid #4a64dd;
+    background: var(--blue);
+    color: #dfe5ff;
+    font-size: 15px;
+    text-align: center;
+}
+
+footer a {
+    color: #ffffff;
+}
+
+footer :focus-visible {
+    outline-color: #ffffff;
+}
+
+/* The glossary: the terms on the left, and the selected one on the right */
+
+.glossary {
+    padding: 32px var(--side) 48px;
+}
+
+.terms ul {
+    display: none;
+}
+
+.meanings article {
+    padding: 22px 0;
+}
+
+.meanings h2 {
+    color: var(--accent);
+}
+
+.meanings p {
+    margin-top: 6px;
+}
+
+.in-demo b {
+    margin-left: 10px;
+    font: 500 16px var(--code);
+}
+
+@media (min-width: 800px) {
+    .glossary {
+        display: grid;
+        grid-template-columns: minmax(300px, 1fr) 2fr;
+        padding: 0;
+    }
+
+    .terms {
+        padding: 32px 0 24px var(--side);
+    }
+
+    .terms h1 {
+        margin-bottom: 14px;
+        font-size: 30px;
+    }
+
+    .terms ul {
+        display: block;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .terms a {
+        display: block;
+        padding: 4px 14px;
+        margin-left: -14px;
+        color: inherit;
+        font-size: 18px;
+        text-decoration: none;
+    }
+
+    .terms a:hover {
+        color: var(--accent);
+    }
+
+    .terms a[aria-current] {
+        border-radius: 6px 0 0 6px;
+        background: var(--blue);
+        color: #ffffff;
+    }
+
+    .meanings {
+        display: grid;
+        align-items: center;
+        padding: 40px clamp(40px, 7vw, 110px);
+        background: var(--blue);
+        color: #ffffff;
+    }
+
+    .meanings article {
+        display: none;
+        padding: 0;
+        border: 0;
+    }
+
+    .meanings .selected {
+        display: block;
+    }
+
+    .meanings h2 {
+        color: inherit;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 1.05;
+    }
+
+    .meanings p {
+        max-width: 34ch;
+        margin-top: 22px;
+        font-size: clamp(22px, 2.1vw, 28px);
+        line-height: 1.35;
+    }
+
+    .meanings .in-demo {
+        max-width: none;
+        margin-top: 36px;
+        color: var(--on-blue);
+        font-size: 18px;
+    }
+
+    .in-demo a {
+        color: inherit;
+        text-underline-offset: 4px;
+    }
+
+    .in-demo b {
+        display: block;
+        margin: 6px 0 0;
+        color: #ffffff;
+        font-size: clamp(24px, 2.4vw, 32px);
+    }
+
+    .meanings :focus-visible {
+        outline-color: #ffffff;
+    }
+}
+
+@media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+    .meanings .selected {
+        animation: appear 0.25s ease-out;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}
+
+/* The about page: the topics on the left, and what there is to say on the right */
+
+.lead {
+    padding: 72px max(var(--side), 50vw - 540px);
+    background: var(--blue);
+    color: #ffffff;
+}
+
+.lead h1 {
+    max-width: 17em;
+    font-size: clamp(36px, 4.4vw, 58px);
+}
+
+.lead a {
+    color: inherit;
+}
+
+.lead p {
+    max-width: 58ch;
+    margin-top: 22px;
+    color: #dfe5ff;
+    font-size: 20px;
+}
+
+.about section {
+    max-width: 1080px;
+    margin: 0 max(var(--side), 50vw - 540px);
+    padding: 48px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.about section:last-child {
+    border-bottom: 0;
+}
+
+.about h2 {
+    color: var(--accent);
+}
+
+.about section p {
+    max-width: 64ch;
+    font-size: 18px;
+    margin-top: 14px;
+}
+
+.about section .main-point {
+    max-width: 34em;
+    margin-top: 0;
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+@media (max-width: 899px) {
+    .about h2 {
+        margin-bottom: 10px;
+        font-size: 19px;
+    }
+}
+
+@media (min-width: 900px) {
+    .about section {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        column-gap: 60px;
+    }
+}
+
+/* The docs: a menu on the left, and the text on the right */
+
+.docs {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--side) 72px;
+}
+
+.docs-menu {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.docs-menu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.docs-menu > ul {
+    display: flex;
+    gap: 6px 22px;
+}
+
+.docs-menu ul ul {
+    display: none;
+}
+
+.docs-menu a {
+    display: block;
+    padding: 5px 0;
+    color: var(--quiet);
+    text-decoration: none;
+}
+
+.docs-menu a:hover, .docs-menu [aria-current] {
+    color: var(--accent);
+}
+
+.docs-menu [aria-current] {
+    font-weight: 600;
+}
+
+.docs article {
+    padding-top: 36px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.docs h1 {
+    font-size: clamp(34px, 3.4vw, 46px);
+}
+
+.docs .summary {
+    margin-top: 16px;
+    color: var(--quiet);
+    font-size: 20px;
+}
+
+.docs h2 {
+    margin-top: 44px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    font-size: 26px;
+    scroll-margin-top: 12px;
+}
+
+.docs article p, .docs article ul, .docs article ol, .docs article dl {
+    margin: 14px 0 0;
+}
+
+.docs article ul, .docs article ol {
+    display: grid;
+    gap: 8px;
+    padding-left: 1.3em;
+}
+
+.docs ::marker {
+    color: var(--accent);
+}
+
+.docs b, .docs dt, .docs th {
+    font-weight: 600;
+}
+
+.docs pre {
+    overflow-x: auto;
+    margin: 14px 0 0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    background: var(--tint);
+    font: 14px/1.55 var(--code);
+}
+
+.docs blockquote {
+    margin: 14px 0 0;
+    padding: 2px 0 2px 20px;
+    border-left: 3px solid var(--accent);
+    font-size: 20px;
+}
+
+.docs table {
+    width: 100%;
+    margin-top: 18px;
+    border-collapse: collapse;
+}
+
+.docs th, .docs td {
+    width: 62%;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+.docs th:first-child, .docs td:first-child {
+    width: 38%;
+    padding-right: 20px;
+}
+
+.docs dt {
+    padding-top: 14px;
+}
+
+.docs dt code {
+    margin-left: 8px;
+    color: var(--quiet);
+    font-weight: 400;
+}
+
+.docs .formulas dd:last-of-type, .docs .formulas dd:has(+ dt) {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.docs .formula {
+    color: var(--accent);
+    font-size: 21px;
+}
+
+.docs sup {
+    line-height: 0;
+}
+
+@media (min-width: 900px) {
+    .docs {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 720px);
+        align-items: start;
+        column-gap: 72px;
+    }
+
+    .docs-menu {
+        position: sticky;
+        top: 0;
+        overflow-y: auto;
+        max-height: 100vh;
+        padding: 40px 0 24px;
+        border-bottom: 0;
+    }
+
+    .docs-menu > ul {
+        display: block;
+    }
+
+    .docs-menu ul ul {
+        display: block;
+        margin: 4px 0 14px;
+        padding-left: 14px;
+        border-left: 1px solid var(--line);
+        font-size: 16px;
+    }
+}

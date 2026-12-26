@@ -1,0 +1,21 @@
+
+Call:
+lm(formula = mtcars$mpg ~ mtcars$wt + as.factor(mtcars$cyl))
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.5890 -1.2357 -0.5159  1.3845  5.7915 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(>|t|)    
+(Intercept)             33.9908     1.8878  18.006  < 2e-16 ***
+mtcars$wt               -3.2056     0.7539  -4.252 0.000213 ***
+as.factor(mtcars$cyl)6  -4.2556     1.3861  -3.070 0.004718 ** 
+as.factor(mtcars$cyl)8  -6.0709     1.6523  -3.674 0.000999 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 2.557 on 28 degrees of freedom
+Multiple R-squared:  0.8374,	Adjusted R-squared:   0.82 
+F-statistic: 48.08 on 3 and 28 DF,  p-value: 3.594e-11
+

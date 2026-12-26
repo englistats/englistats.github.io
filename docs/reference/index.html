@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <title>EngliStats technical reference</title>
+    <meta name="description" content="The rules, formulas and limits EngliStats uses to explain linear regression output from R.">
+    <link rel="canonical" href="https://englistats.github.io/docs/reference/">
+    <link rel="icon" href="/icon.png">
+    <meta property="og:title" content="EngliStats technical reference">
+    <meta property="og:description" content="The rules, formulas and limits EngliStats uses to explain linear regression output from R.">
+    <meta property="og:url" content="https://englistats.github.io/docs/reference/">
+    <meta property="og:image" content="https://englistats.github.io/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<!-- header -->
+<main class="docs">
+<!-- docs menu -->
+<article>
+<h1>Technical reference</h1>
+<p class="summary">The rules, formulas and limits behind every explanation. The code is in <a href="https://github.com/englistats/englistats.github.io/tree/main/src">the <code>src</code> folder on GitHub</a>, in TypeScript, and uses no statistics library and no AI.</p>
+
+<h2 id="input">What it reads</h2>
+<p>EngliStats reads the text that <code>summary()</code> prints for a model made with <code>lm()</code>. Only the coefficient table and the formula are required. If another part is missing, the explanations that need it are left out.</p>
+<table>
+    <tr><th>Part of the output</th><th>What is read</th></tr>
+    <tr><td><code>Call:</code></td><td>The formula, even when R splits it over several lines</td></tr>
+    <tr><td><code>Coefficients:</code></td><td>The name, estimate, standard error, t value and p-value of each row</td></tr>
+    <tr><td><code>Residual standard error:</code></td><td>The value and its degrees of freedom</td></tr>
+    <tr><td><code>Multiple R-squared:</code></td><td>R-squared and adjusted R-squared</td></tr>
+    <tr><td><code>F-statistic:</code></td><td>The value, both degrees of freedom and the p-value</td></tr>
+    <tr><td><code>(... deleted due to missingness)</code></td><td>The number of rows R left out</td></tr>
+    <tr><td><code>Weighted Residuals:</code></td><td>Whether the model used weights</td></tr>
+</table>
+<p>The <code>##</code> or <code>#&gt;</code> that R Markdown puts before each line is removed first, and decimal commas are read as points. A p-value such as <code>&lt; 2e-16</code> keeps its <code>&lt;</code> sign, because R only says that the real number is smaller.</p>
+
+<h2 id="rows">How it recognizes a row</h2>
+<p>If the names include the dataset, as in <code>mtcars$wt</code>, it is taken off first, so the row reads as <code>wt</code>. Names from more than one dataset stay as they are and aren't explained.</p>
+<p>Each row of the table is then compared with the formula. The first rule that fits is used:</p>
+<ol>
+    <li><b>Intercept:</b> the row is called <code>(Intercept)</code>.</li>
+    <li><b>Left out by R:</b> the numbers are <code>NA</code>, because the variable repeats others in the model.</li>
+    <li><b>Combined:</b> the variable is part of an interaction (<code>wt * hp</code>) or a curve (<code>poly()</code>, <code>I()</code>, <code>ns()</code>, <code>bs()</code>), or is in the formula more than once. These rows aren't explained one at a time, because their meaning depends on other rows.</li>
+    <li><b>Number:</b> the row has the same name as a variable in the formula.</li>
+    <li><b>Logged variable:</b> the same, with <code>log()</code> around the variable.</li>
+    <li><b>Category:</b> the row starts with the name of a variable and ends with a group, such as <code>factor(cyl)6</code> or <code>as.factor(cyl)6</code>. If several variables fit, the longest name is used.</li>
+</ol>
+<p>Any other row gets the message that EngliStats can't explain it yet. That includes other changes to a variable, such as <code>log10()</code> or <code>sqrt()</code>, ordered categories, and categories in a model without an intercept.</p>
+
+<h2 id="formulas">The formula behind each sentence</h2>
+<p>In these formulas, <i>b</i> is the estimate R printed. A negative result is written as "lower" and a positive one as "higher".</p>
+<dl class="formulas">
+    <dt>A number <code>mpg ~ wt</code></dt>
+    <dd class="formula"><i>b</i></dd>
+    <dd>For each additional unit of wt, mpg is 5.3445 units lower on average.</dd>
+    <dt>A logged outcome <code>log(mpg) ~ wt</code></dt>
+    <dd class="formula">100 × (e<sup><i>b</i></sup> − 1)</dd>
+    <dd>For each additional unit of wt, a typical mpg is 23.8% lower.</dd>
+    <dt>A logged variable <code>mpg ~ log(hp)</code></dt>
+    <dd class="formula"><i>b</i> ÷ 100</dd>
+    <dd>For each 1% increase in hp, mpg is about 0.108 units lower on average.</dd>
+    <dt>Both logged <code>log(mpg) ~ log(hp)</code></dt>
+    <dd class="formula"><i>b</i>, read as a percentage</dd>
+    <dd>For each 1% increase in hp, a typical mpg is about 0.53% lower.</dd>
+    <dt>A category <code>mpg ~ wt + factor(cyl)</code></dt>
+    <dd class="formula"><i>b</i>, compared with the baseline group</dd>
+    <dd>In group 6 of cyl, mpg is 4.2556 units lower on average than in the baseline group, comparing cases with the same wt.</dd>
+</dl>
+<p>A category with a logged outcome uses 100 × (e<sup><i>b</i></sup> − 1) as well, compared with the baseline group. The two formulas for a logged variable are the usual approximations for a 1% change, so those sentences say "about".</p>
+<p>With a logged outcome, the sentence says "a typical mpg" and not "on average". The model describes the average of <code>log(mpg)</code>, and turning that back into <code>mpg</code> gives a typical value (the geometric mean), not the ordinary average.</p>
+<p>When the model has other variables, the sentence ends with "comparing cases with the same" and their names.</p>
+
+<h2 id="interval">The 95% confidence interval</h2>
+<p class="formula"><i>b</i> ± <i>t</i> × standard error</p>
+<p>R's summary doesn't print this interval, so EngliStats calculates it. The value of <i>t</i> is the point that leaves 2.5% in each end of the t distribution, for the model's residual degrees of freedom. In R, it is <code>qt(0.975, df)</code>. EngliStats finds it with the formula for whole degrees of freedom in Abramowitz and Stegun (26.7.3 and 26.7.4). Above 10,000 degrees of freedom it uses the value for 10,000, which is almost the same.</p>
+<p>In the <a href="/demo/">demo</a>, there are 52 degrees of freedom, so <i>t</i> is 2.007:</p>
+<p class="formula">87.51 ± 2.007 × 25.19 = 37 to 138</p>
+<p>For logged models, each end of the interval goes through the same formula as the estimate. R prints rounded numbers, so the last digit can differ slightly from R's own <code>confint()</code>.</p>
+
+<h2 id="model">The model as a whole</h2>
+<ul>
+    <li><b>R-squared</b> is given as a percentage, rounded to 2 significant digits. It isn't explained for a model without an intercept, because R calculates it differently there.</li>
+    <li><b>The F-statistic</b> is explained through its p-value. Below 0.05, the result "would be unlikely if none of the variables were related" to the outcome. From 0.05, it "wouldn't be unusual".</li>
+    <li><b>The residual standard error</b> is explained as how far off the predictions typically are. It is left out for a weighted model or a changed outcome such as <code>log(mpg)</code>, because it isn't in the outcome's own units there.</li>
+</ul>
+
+<h2 id="warnings">When it warns</h2>
+<table>
+    <tr><th>Warning</th><th>When it appears</th></tr>
+    <tr><td>Significant, but weak</td><td>The F-statistic's p-value is below 0.05 and R-squared is below 0.25, in a model with an intercept</td></tr>
+    <tr><td>Not significant</td><td>The p-value of any row except the intercept is 0.05 or more</td></tr>
+    <tr><td>Rows left out</td><td>R dropped 1 row or more because of missing values</td></tr>
+</table>
+<p>The 0.05 limit is the usual convention. The 0.25 limit is a choice made for EngliStats and not a statistical standard, because what counts as a low R-squared differs between fields.</p>
+
+<h2 id="rounding">Rounding</h2>
+<p>Estimates in units are shown exactly as R printed them. Percentages, changes for a 1% increase, and the ends of confidence intervals are rounded to 3 significant digits.</p>
+
+<h2 id="tests">How it is tested</h2>
+<p>The automated tests use 21 outputs from R, which cover every kind of row above. They compare the values of <i>t</i> with R's <code>qt()</code> and an interval with <code>confint()</code>. They also check that the example sentences in these docs are exactly what the code writes. The site is only updated if every test passes.</p>
+<p>All the outputs are in <a href="https://github.com/englistats/englistats.github.io/tree/main/samples">the <code>samples</code> folder</a>. All but the demo's can be made again with <code>make_samples.R</code>, which uses datasets that come with R.</p>
+
+<h2 id="limits">What it doesn't cover</h2>
+<ul>
+    <li>Models that aren't from <code>lm()</code>, such as <code>glm()</code> and mixed models, and output from Python or other software.</li>
+    <li>Whether the assumptions of linear regression hold, because the summary doesn't show it.</li>
+    <li>Whether one thing causes another. A regression on its own can't show that.</li>
+    <li>Categories with R's comparison setting changed, such as to <code>contr.sum</code>. The summary doesn't show this setting, so EngliStats assumes the usual one, which compares each group with a baseline group.</li>
+    <li>The names of your units and of the baseline group, because R doesn't print them.</li>
+</ul>
+</article>
+</main>
+<!-- footer -->
+</body>
+</html>

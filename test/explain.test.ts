@@ -53,6 +53,19 @@ test("a category", () => {
     );
 });
 
+test("variables with their dataset in front, and as.factor()", () => {
+    const [, ...rows] = parseSummary(sample("dataset-names"))!.coefficients.map((c) => c.name);
+    expect(rows).toEqual(["wt", "as.factor(cyl)6", "as.factor(cyl)8"]);
+    for (const [name, same] of [["wt", "wt"], ["as.factor(cyl)6", "factor(cyl)6"]]) {
+        expect(explain(sample("dataset-names"), name)).toBe(explain(sample("category"), same));
+    }
+});
+
+test("variables from two datasets keep their full names", () => {
+    const summary = parseSummary(output("a$y ~ a$x + b$x", ["a$x", "b$x"]));
+    expect(summary?.coefficients.map((c) => c.name)).toEqual(["a$x", "b$x"]);
+});
+
 test("a category with a logged outcome", () => {
     const logged = output("log(mpg) ~ factor(cyl)", ["(Intercept)", "factor(cyl)6"]);
     expect(explain(logged, "factor(cyl)6")).toContain("In group 6 of cyl, a typical mpg is 64.9% higher");

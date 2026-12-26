@@ -6,8 +6,8 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node", "vite/client"]
   },
   "include": [
-    "src", "test"]
+    "src", "test", "web", "vite.config.ts"]
 }

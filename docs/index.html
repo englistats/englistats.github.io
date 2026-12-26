@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <title>How to use EngliStats</title>
+    <meta name="description" content="How to explain the output of summary(lm()) in R with EngliStats, step by step, with an example you can try.">
+    <link rel="canonical" href="https://englistats.github.io/docs/">
+    <link rel="icon" href="/icon.png">
+    <meta property="og:title" content="How to use EngliStats">
+    <meta property="og:description" content="How to explain the output of summary(lm()) in R with EngliStats, step by step, with an example you can try.">
+    <meta property="og:url" content="https://englistats.github.io/docs/">
+    <meta property="og:image" content="https://englistats.github.io/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<!-- header -->
+<main class="docs">
+<!-- docs menu -->
+<article>
+<h1>How to use EngliStats</h1>
+<p class="summary">You need a linear regression in R, made with <code>lm()</code>. The example here uses <code>mtcars</code>, a dataset about cars that comes with R, so you can try every step yourself.</p>
+
+<h2 id="fit">1. Fit a model in R</h2>
+<pre tabindex="0">model &lt;- lm(mpg ~ wt, data = mtcars)</pre>
+<p>This asks how a car's fuel economy (<code>mpg</code>, miles per gallon) relates to its weight (<code>wt</code>, in thousands of pounds). The outcome goes before the <code>~</code>, and the variables go after it.</p>
+<p>Write the formula and the variable names out inside <code>lm()</code>, as above. EngliStats reads them from there.</p>
+
+<h2 id="copy">2. Copy the summary</h2>
+<pre tabindex="0">summary(model)</pre>
+<p>R prints the text below. Copy all of it, from <code>Call:</code> to the last line.</p>
+<pre tabindex="0">Call:
+lm(formula = mpg ~ wt, data = mtcars)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.5432 -2.3647 -0.1252  1.4096  6.8727 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  37.2851     1.8776  19.858  &lt; 2e-16 ***
+wt           -5.3445     0.5591  -9.559 1.29e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 3.046 on 30 degrees of freedom
+Multiple R-squared:  0.7528,	Adjusted R-squared:  0.7446 
+F-statistic: 91.38 on 1 and 30 DF,  p-value: 1.294e-10</pre>
+
+<h2 id="paste">3. Paste it and click Explain it</h2>
+<p>Open <a href="/">the first page</a> and paste everything into the <b>Result</b> box. The <b>Function</b> box fills itself in from the <code>Call:</code> part.</p>
+<p>If you only have the coefficient table, paste that into <b>Result</b> and type the function into <b>Function</b>, such as <code>lm(mpg ~ wt)</code>. With the table alone, there is no confidence interval, because it needs the degrees of freedom from the lines under the table.</p>
+
+<h2 id="read">4. Read the results</h2>
+<p>The results have up to three parts:</p>
+<ul>
+    <li><b>Key numbers</b> has the numbers R printed, plus a 95% confidence interval for each row. Select an underlined term to see what it means.</li>
+    <li><b>In plain English</b> explains each variable, and then the model as a whole.</li>
+    <li><b>Easy to misread</b> appears when there is something to be careful about, such as a result that isn't statistically significant.</li>
+</ul>
+<p>For the example, the explanation of <code>wt</code> is:</p>
+<blockquote>For each additional unit of wt, mpg is 5.3445 units lower on average. This result is an estimate: the true difference could plausibly be as small as 4.2 units or as large as 6.49 units (the 95% confidence interval).</blockquote>
+<p>A "unit" is whatever the variable is measured in. Here, one unit of <code>wt</code> is 1,000 pounds, and one unit of <code>mpg</code> is one mile per gallon. EngliStats can't see your units, so you need to add them when you write about your results.</p>
+
+<h2 id="problems">If something doesn't work</h2>
+<dl>
+    <dt>"No coefficient table found"</dt>
+    <dd>Copy the whole output again. It needs the line with <code>Estimate Std. Error</code> and the rows below it.</dd>
+    <dt>"The function is missing"</dt>
+    <dd>The text has no <code>Call:</code> part. Type the function into the first box.</dd>
+    <dt>"The function and the result don't match"</dt>
+    <dd>The variables in the two boxes are different. Check that both come from the same model.</dd>
+    <dt>"This isn't from lm()"</dt>
+    <dd>The output comes from another kind of model, such as <code>glm()</code>. Its numbers mean something else, so EngliStats doesn't explain them.</dd>
+    <dt>"EngliStats can't explain ... yet"</dt>
+    <dd>The row is of a kind it doesn't recognize. This also happens when the formula is <code>y ~ .</code> or is stored in a variable, because the names aren't written out. The <a href="/docs/reference/#rows">technical reference</a> lists what it recognizes.</dd>
+</dl>
+</article>
+</main>
+<!-- footer -->
+</body>
+</html>

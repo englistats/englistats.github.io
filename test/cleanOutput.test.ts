@@ -25,6 +25,17 @@ test("leaves ordinary output alone", () => {
     expect(cleanOutput(sample("simple"))).toBe(sample("simple"));
 });
 
+test("decimal commas read the same as points", () => {
+    expect(parseSummary(sample("decimal-comma"))).toEqual(parseSummary(sample("simple")));
+});
+
+test("a comma that isn't in a number stays", () => {
+    const text = "lm(formula = y ~ poly(x, 2) + cut(z, 3))\ncut(z, 3)(1,2]  -3,878  0,633  -6,129 1,12e-06 ***\n";
+    expect(cleanOutput(text)).toBe(
+        "lm(formula = y ~ poly(x, 2) + cut(z, 3))\ncut(z, 3)(1,2]  -3.878  0.633  -6.129 1.12e-06 ***\n",
+    );
+});
+
 test("a whole summary reads the same with or without ##", () => {
     const plain = sample("long-formula");
     expect(parseSummary(withPrefix(plain, "## "))).toEqual(parseSummary(plain));

@@ -70,9 +70,9 @@ export function readLogBoth(row: Coefficient, outcome: string, others: string[])
     return `For each 1% increase in ${withoutLog(row.name)}, a typical ${outcome} is about ${size}% ${direction(row.estimate)}${sameOthers(others)}`;
 }
 
-/** Takes factor() off a name, so "factor(cyl)" becomes "cyl". */
+/** Takes factor() or as.factor() off a name, so "factor(cyl)" becomes "cyl". */
 function withoutFactor(name: string): string {
-    return name.replace(/^factor\((.+)\)$/, "$1");
+    return name.replace(/^(?:as\.)?factor\((.+)\)$/, "$1");
 }
 
 /**
